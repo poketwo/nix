@@ -34,6 +34,10 @@
             requests = { memory = "48Gi"; };
             limits = { memory = "128Gi"; cpu = "2000m"; };
           };
+          # A fresh replica has no data (no persistence) and full-syncs ~60 GB from the
+          # primary, which takes minutes; the default 5 x 15 s budget kills it mid-sync
+          # forever, and every attempt forks a full RDB save on the primary.
+          startupProbe.failureThreshold = 120;
         };
         persistentVolume.enabled = false;
         podDisruptionBudget.maxUnavailable = 1;
