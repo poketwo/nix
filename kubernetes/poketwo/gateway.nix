@@ -32,6 +32,9 @@
               httpGet = { path = "/livez"; port = "metrics"; };
               periodSeconds = 30;
               timeoutSeconds = 5;
+              # A liveness restart is in place, so no successor comes to take the shards over:
+              # do not sit out the handoff timeout.
+              terminationGracePeriodSeconds = 30;
             };
             readinessProbe = {
               httpGet = { path = "/readyz"; port = "metrics"; };
