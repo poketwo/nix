@@ -21,7 +21,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/init-config: 5b7561196308a261a32230db34d8b4a69da0d68a536cd2166ada5aa41cc83a66
+        checksum/init-config: 0df576355a7844d41650ac4fdd23c83d91613c5870c98adec2e1a418067f1242
       labels:
         app: redis-ha
         release: valkey
@@ -84,10 +84,11 @@ spec:
           timeoutSeconds: 15
         resources:
           limits:
-            cpu: 2000m
+            cpu: 6000m
             memory: 128Gi
           requests:
-            memory: 48Gi
+            cpu: 2000m
+            memory: 64Gi
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:

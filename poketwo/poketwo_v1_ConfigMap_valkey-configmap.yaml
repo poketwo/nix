@@ -763,6 +763,7 @@ data:
     rename-command FLUSHDB ""
     rename-command FLUSHALL ""
     client-output-buffer-limit replica 16gb 16gb 0
+    io-threads 4
     maxmemory 0
     maxmemory-policy noeviction
     min-replicas-max-lag 5
