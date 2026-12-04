@@ -29,10 +29,14 @@
             # the 10mb default is ~3 s of writes; past that a replica reconnect is a full 46 GB sync
             repl-backlog-size = "1gb";
             client-output-buffer-limit = "replica 16gb 16gb 0";
+            # one main thread pinned at 100% stalled the gateway's writes during a 1600-shard
+            # re-identify; io threads take socket reads/writes off it
+            io-threads = 4;
           };
+          # without a cpu request kubernetes copies the limit, reserving 6 cores per pod
           resources = {
-            requests = { memory = "48Gi"; };
-            limits = { memory = "128Gi"; cpu = "2000m"; };
+            requests = { memory = "64Gi"; cpu = "2000m"; };
+            limits = { memory = "128Gi"; cpu = "6000m"; };
           };
           # A fresh replica has no data (no persistence) and full-syncs ~60 GB from the
           # primary, which takes minutes; the default 5 x 15 s budget kills it mid-sync
