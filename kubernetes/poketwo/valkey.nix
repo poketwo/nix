@@ -33,8 +33,9 @@
             # re-identify; io threads take socket reads/writes off it
             io-threads = 4;
           };
+          # without a cpu request kubernetes copies the limit, reserving 6 cores per pod
           resources = {
-            requests = { memory = "48Gi"; };
+            requests = { memory = "48Gi"; cpu = "2000m"; };
             limits = { memory = "128Gi"; cpu = "6000m"; };
           };
           # A fresh replica has no data (no persistence) and full-syncs ~60 GB from the
