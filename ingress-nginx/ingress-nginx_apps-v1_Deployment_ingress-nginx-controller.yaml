@@ -13,7 +13,7 @@ metadata:
   namespace: ingress-nginx
 spec:
   minReadySeconds: 0
-  replicas: 1
+  replicas: 2
   revisionHistoryLimit: 10
   selector:
     matchLabels:
@@ -31,6 +31,14 @@ spec:
         app.kubernetes.io/version: 1.10.1
         helm.sh/chart: ingress-nginx-4.10.1
     spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/component: controller
+                app.kubernetes.io/name: ingress-nginx
+            topologyKey: kubernetes.io/hostname
       containers:
       - args:
         - /nginx-ingress-controller
@@ -42,6 +50,7 @@ spec:
         - --validating-webhook=:8443
         - --validating-webhook-certificate=/usr/local/certificates/cert
         - --validating-webhook-key=/usr/local/certificates/key
+        - --update-status-on-shutdown=false
         env:
         - name: LD_PRELOAD
           value: /usr/local/lib/libmimalloc.so
