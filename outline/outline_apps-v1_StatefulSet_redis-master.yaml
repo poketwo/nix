@@ -25,7 +25,7 @@ spec:
         checksum/configmap: 86bcc953bb473748a3d3dc60b7c11f34e60c93519234d4c37f42e22ada559d47
         checksum/health: aff24913d801436ea469d8d374b2ddb3ec4c43ee7ab24663d5f8ff1a1b6991a9
         checksum/scripts: 560c33ff34d845009b51830c332aa05fa211444d1877d3526d3599be7543aaa5
-        checksum/secret: 58fd5b568f9c13bd2ae3c73bff5d2bb97a32f4fd459d40012e4de9d5f61dac8f
+        checksum/secret: 04ed43c3c82f2aa313b04b42e428419e581b9c30de5dbcd370c7e68e8f0c04dc
         prometheus.io/port: '9121'
         prometheus.io/scrape: 'true'
       labels:
