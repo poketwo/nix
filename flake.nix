@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-k8s.url = "github:nixos/nixpkgs/e9258e24d7ba027b203cea8c5fe4245ff756d7b9";
+    nixpkgs-k8s.url = "github:nixos/nixpkgs/917a7562e399cbb394fc2cdffc277ccaf84a02f4";
     systems.url = "github:nix-systems/default";
     agenix.url = "github:ryantm/agenix";
     disko.url = "github:nix-community/disko";
