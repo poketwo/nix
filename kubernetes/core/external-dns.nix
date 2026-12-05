@@ -29,7 +29,11 @@
           "--domain-filter=atomicgrader.com"
           "--cloudflare-proxied"
         ];
-        policy = "sync";
+        # upsert-only: external-dns creates and updates records but never
+        # deletes them, so a source that briefly loses its address (an Ingress
+        # whose controller is restarting) cannot take a zone down. Records of
+        # removed Ingresses/Services have to be deleted in Cloudflare by hand.
+        policy = "upsert-only";
       };
     };
 
