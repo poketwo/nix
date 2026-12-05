@@ -95,6 +95,14 @@ in
     };
 
     virtualisation.cri-o.enable = true;
+    # CRI-O 1.34 enforces short-name resolution: an unqualified image such as
+    # tryretool/backend fails with "returns ambiguous list" when more than one
+    # search registry is configured (the NixOS default is docker.io + quay.io).
+    # Every short name in the cluster is a Docker Hub image.
+    virtualisation.containers.registries.search = [ "docker.io" ];
+    # CRI-O only re-reads registries.conf on SIGHUP, so make a live switch
+    # reload it instead of leaving the old search list in memory.
+    systemd.services.crio.reloadTriggers = [ config.environment.etc."containers/registries.conf".source ];
 
     networking.firewall = {
       allowedTCPPorts = [
