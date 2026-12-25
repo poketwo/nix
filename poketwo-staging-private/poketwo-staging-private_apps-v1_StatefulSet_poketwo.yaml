@@ -43,7 +43,7 @@ spec:
         envFrom:
         - secretRef:
             name: poketwo
-        image: ghcr.io/poketwo/poketwo:event-christmas_2026
+        image: ghcr.io/poketwo/poketwo:staging-christmas_2026
         imagePullPolicy: Always
         name: poketwo
         resources:
